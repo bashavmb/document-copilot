@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import ssl
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,7 +13,7 @@ from urllib import request
 
 
 # Params: edit these, then run `uv run data/download.py`
-USER_AGENT = "Document Copilot your.email@example.com"
+USER_AGENT = "bashavajrala12@gmail.com"
 TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
 FILINGS_PER_COMPANY = 5
 OUTPUT_DIR = Path(__file__).resolve().parent / "downloads"
@@ -31,7 +32,8 @@ def get_json(url: str) -> dict:
     req = request.Request(
         url, headers={"Accept": "application/json", "User-Agent": USER_AGENT}
     )
-    with request.urlopen(req, timeout=30) as response:
+    context = ssl.create_default_context()
+    with request.urlopen(req, timeout=30, context=context) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
@@ -43,7 +45,8 @@ def get_bytes(url: str) -> bytes:
             "User-Agent": USER_AGENT,
         },
     )
-    with request.urlopen(req, timeout=60) as response:
+    context = ssl.create_default_context()
+    with request.urlopen(req, timeout=60, context=context) as response:
         return response.read()
 
 
